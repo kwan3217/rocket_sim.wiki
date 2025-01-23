@@ -22,4 +22,4 @@ The corresponding body-fixed frame is the International Terrestrial Reference Fr
 
 
 ## Downrange frame
-The Downrange coordinate frame is used extensively for initial gravity turn motion. It has its first basis vector $\hat{\theta}$ (`qhat` in code) pointing downrange, the intended ground track of the launcher. This vector is in the local horizontal plane. The second basis vector is $\hat{h}$ (`hhat` in code). It is perpendicular to $\hat{theta}$ and on the left side of the downrange vector if you are looking in the downrange direction. The third basis is $\hat{r}$ (`rhat` in code) which is the local vertical.
+The Downrange coordinate frame is used extensively for initial gravity turn motion. It has its first basis vector $\hat{\theta}$ (`qhat` in code) pointing downrange, the intended ground track of the launcher. This vector is in the local horizontal plane. The second basis vector is $\hat{h}$ (`hhat` in code). It is perpendicular to $\hat{\theta}$ and on the left side of the downrange vector if you are looking in the downrange direction. The third basis is $\hat{r}$ (`rhat` in code) which is the local vertical.
