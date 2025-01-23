@@ -1,0 +1,25 @@
+There are many coordinate frames used in guidance calculations. Some are more natural for some purposes, and some for others. It's important to be able to freely switch frames at the drop of a hat.
+
+## 3Blue1Brown matrix
+In most cases, the easiest transformation between frames is a rotation matrix. [3Blue1Brown](https://youtu.be/kYB8IZa5AuE?si=_B66aVx6yO51u-u4&t=358) describes the matrix (Any linear transformation, but this includes rotation) as follows: The first column of the matrix is where the old first basis vector lands in the new space, the second column is where the second basis vector lands in the new space, etc. So we have:
+
+$\left[\mathbf{M}_{tf}\right]=\left[\hat{i}_f \mbox{    }  \hat{j}_f \mbox{    } \hat{k}_f\right]$
+
+where $\hat{i}_{f}$ is "where $\hat{i}$ lands in the new frame", etc. Usually we already have these. For instance, several frames have the local vertical as one of their basis vectors. We can calculate what the local vertical is by any method we choose, then decree by fiat that this is where the local vertical lands.
+
+Frequently we can do some very complicated transformations completely without going through trig-land, just by defining various basis vectors of the custom frame __in__ the inertial frame
+
+
+## Inertial frame
+The notional defining direction is the direction the Earth's rotation axis is pointing in the sky. Anywhere on Earth, you can point at that direction in the sky and say "The North Pole is there." This rotation axis is perpendicular to the equatorial plane, and the reference direction on the equatorial plane is the intersection between that plane and the plane of the Earth's orbit. We choose one of the nodes, the one that is in the direction of the Sun at the equinox, when it crosses the equator moving north. This point is also the origin of the right ascension coordinate, the longitude-like coordinate of the celestial sphere. The X axis is the direction of the vernal equinox, the Z direction is the north celestial pole, and the Y axis completes the right handed frame and points at 6h right ascension.
+
+The standard inertial frame in this project is the [International Celestial Reference Frame](https://en.wikipedia.org/wiki/International_Celestial_Reference_System_and_its_realizations). This frame is intended to match the mean equator and mean equinox (IE position of these reference points considering precession but not nutation) at 2000-01-01T12:00:00 TDT. In practice we have measured the positions of hundreds of quasars in this frame. These are good references because they are far enough away to have no proper motion even if their transverse velocity is the speed of light. Further this frame has been tied to the position models (position at epoch along with measured proper motion) of thousands of visible stars. 
+
+With these measurements, we don't even need the Earth any more. The point is that while ICRF is nominally close to the equator and pole of the Earth at one chosen time, in practice it is now defined by the quasars and stars. There is a source very near every location in the sky which has its position measured to milliarcsecond (and sometimes microarcsecond) precision relative to ICRF,  By using the quasars, ICRF can be observed anywhere in the Galaxy, and by using the stars, it can be observed anywhere in the solar system.
+
+## Body fixed frame
+The corresponding body-fixed frame is the International Terrestrial Reference Frame. It nominally has a north pole at the place on the surface of the Earth where the rotation axis intersects the surface. You can put on a jacket, ride a submarine or plane there, then get out and stand on the north pole. The equator is the plane that goes through the center of the Earth and is perpendicualr to the rotation axis, and the reference direction called the Prime Meridian is chosen by convention. Originally it was defined to be the center of the transit telescope at the Greenwich observatory in London, England. GPS has for a variety of reasons established a prime meridian which is close to but not exactly at the transit telescope. The GPS satellites are tracked from ground stations whose locations are surveyed very accurately in the ITRF, so effectively the GPS satellites are also measured in ITRF, and therefore also any GPS fixes are in that frame as well.
+
+
+## Downrange frame
+The Downrange coordinate frame is used extensively for initial gravity turn motion. It has its first basis vector $\hat{\theta}$ (`qhat` in code) pointing downrange, the intended ground track of the launcher. This vector is in the local horizontal plane. The second basis vector is $\hat{h}$ (`hhat` in code). It is perpendicular to $\hat{theta}$ and on the left side of the downrange vector if you are looking in the downrange direction. The third basis is $\hat{r}$ (`rhat` in code) which is the local vertical.
