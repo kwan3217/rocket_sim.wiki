@@ -5,7 +5,7 @@ In most cases, the easiest transformation between frames is a rotation matrix. [
 
 $\left[\mathbf{M}_{tf}\right]=\left[\hat{i}_f \mbox{    }  \hat{j}_f \mbox{    } \hat{k}_f\right]$
 
-where $\hat{i}_{f}$ is "where $\hat{i}$ lands in the new frame", etc. Usually we already have these. For instance, several frames have the local vertical as one of their basis vectors. We can calculate what the local vertical is by any method we choose, then decree by fiat that this is where the local vertical lands.
+where $\hat{i}_{f}$ is "where $\hat_{i}$ lands in the new frame", etc. Usually we already have these. For instance, several frames have the local vertical as one of their basis vectors. We can calculate what the local vertical is by any method we choose, then decree by fiat that this is where the local vertical lands.
 
 Frequently we can do some very complicated transformations completely without going through trig-land, just by defining various basis vectors of the custom frame __in__ the inertial frame
 
